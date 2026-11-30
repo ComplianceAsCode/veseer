@@ -54,6 +54,8 @@ done
 %if 0%{?fedora}
 %go_vendor_license_install -c %{S:2}
 %endif
+install -Dpm0644 musl-notices.txt \
+    %{buildroot}%{_licensedir}/%{name}/musl-notices.txt
 install -m 0755 -vd                     %{buildroot}%{_bindir}
 install -m 0755 -vp %{gobuilddir}/bin/* %{buildroot}%{_bindir}/
 
@@ -69,9 +71,10 @@ install -m 0755 -vp %{gobuilddir}/bin/* %{buildroot}%{_bindir}/
 %files -f %{go_vendor_license_filelist}
 %else
 %files
+%dir %{_licensedir}/%{name}
 %endif
 %doc README.md
-%license musl-notices.txt
+%license %{_licensedir}/%{name}/musl-notices.txt
 %{_bindir}/veseer
 
 %changelog
