@@ -15,7 +15,7 @@ jobs:
       - golang
       - go-vendor-tools
     actions:
-      fix-spec-file:
+      post-modifications:
         - go_vendor_archive create veseer.spec
 
   - <<: *fedora
@@ -39,11 +39,13 @@ jobs:
     srpm_build_deps:
       - golang
     actions:
-      fix-spec-file:
+      post-modifications:
         - go mod tidy
         - go mod vendor
-        # We wrap the tar command in bash -c so $PACKIT_PROJECT_VERSION is evaluated
-        - bash -c "tar -cjvf veseer-${PACKIT_PROJECT_VERSION}-vendor.tar.bz2 vendor/"
+        # Use Source1 after Packit has updated the snapshot version in the spec.
+        - >-
+          bash -ec 'tar -cjvf "$(rpmspec --parse veseer.spec |
+          sed -n "s/^Source1:[[:space:]]*//p")" vendor/'
 
 
   - <<: *rhel
